@@ -1,0 +1,35 @@
+using UnityEngine;
+
+public class Villain : Character
+{
+    public Villain(string name) : base(name)
+    {
+    }
+
+    public override void PrintStatsInfo()
+    {
+        Debug.LogFormat("Beware! {0} is coming for you!", name);
+    }
+}
+
+
+
+using UnityEngine;
+
+public class GameBehavior : MonoBehaviour
+{
+    [SerializeField] private Transform cameraTransform;
+
+    void Start()
+    {
+        Villain villain = new Villain("Lord Vex");
+        villain.PrintStatsInfo();
+        Debug.Log(cameraTransform.position);
+    }
+}
+/*
+After saving, drag the Main Camera onto the Camera Transform field of GameBehavior in the Inspector. 
+In the Console you should see “Beware! Lord Vex is coming for you!” and a position that matches
+ the camera’s Transform. 
+If the field is left empty, the last line throws a NullReferenceException.
+*/
